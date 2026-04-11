@@ -1,0 +1,15 @@
+# https://docs.docker.com/compose/gettingstarted/
+version: "3.7"
+services:
+
+  web:
+    build:
+      context: .
+      dockerfile: ./Dockerfile
+    #ports:
+    #  - "8008:80"
+    volumes:
+      - ".:/var/www:rw"
+    container_name: shaarli-netscape-bookmark-parser_php
+    tty: true
+    stdin_open: true
