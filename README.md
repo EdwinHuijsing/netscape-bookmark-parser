@@ -111,9 +111,9 @@ Above example will write following string into file:
 <DL><p>
 <DT><A HREF="https://github.com/shaarli/Shaarli" PRIVATE="0" ICON="data:image/png;base64, ...">shaarli/Shaarli</A>
 <DD>The personal, minimalist, super-fast, database free, bookmarking service
-<DT><A HREF="https://github.com/shaarli/netscape-bookmark-parser"> ADD_DATE="1612572000" LAST_MODIFIED="1612572000">shaarli/netscape-bookmark-parser</A>
-<\DL><p>
-<\DL><p>
+<DT><A HREF="https://github.com/shaarli/netscape-bookmark-parser" ADD_DATE="1612572000" LAST_MODIFIED="1612572000">shaarli/netscape-bookmark-parser</A>
+</DL><p>
+</DL><p>
 ```
 
 💻 Dependencies
