@@ -1,10 +1,24 @@
-.phpunit.result.cache
-composer.lock
+phpstan.neon
 coverage
-vendor
 !.gitkeep
+
+###> Composer
+composer.lock
+vendor
+###<
+
+###> PHPunit
+phpunit.xml
+.phpunit.result.cache
+.phpunit.cache
+###< PHPunit
 
 ###> squizlabs/php_codesniffer ###
 /.phpcs-cache
 /phpcs.xml
 ###< squizlabs/php_codesniffer ###
+
+### ignore editor files
+*.swp
+*.bak
+tags
