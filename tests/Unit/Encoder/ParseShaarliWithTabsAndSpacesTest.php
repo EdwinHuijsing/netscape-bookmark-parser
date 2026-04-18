@@ -18,14 +18,15 @@ class ParseShaarliWithTabsAndSpacesTest extends TestCase
             'url'   => '?KvNdlQ',
             'tags'  => ['dev'],
             'dateCreated'  => 1591456706,
+            'dateModified' => null,
             'public'   => false,
         ],
     ];
 
     /**
-     * @var NetscapeBookmarkDecoder|null
+     * @var NetscapeBookmarkDecoder $decoder
      */
-    private $decoder;
+    private NetscapeBookmarkDecoder $decoder;
 
     /**
      * Parse flat Shaarli bookmarks (no directories).
@@ -33,7 +34,7 @@ class ParseShaarliWithTabsAndSpacesTest extends TestCase
     public function testParseFlat(): void
     {
         $content = file_get_contents(self::FIXTURE_DIRECTORY . 'input/shaarli_with_tabs_and_spaces.htm');
-        $result = $this->decoder->decode($content);
+        $result = $content === false ? $content : $this->decoder->decode($content);
 
         $expected = [
             [
@@ -43,12 +44,13 @@ class ParseShaarliWithTabsAndSpacesTest extends TestCase
                 'tags'  => ['dev'],
                 'description'  => null,
                 'dateCreated'  => 1591456706,
+                'dateModified' => null,
                 'public'   => false,
             ],
         ];
-        $expected[0]['description'] = trim(
-            file_get_contents(self::FIXTURE_DIRECTORY . 'output/shaarli_with_tabs_and_spaces.txt')
-        );
+        $content = file_get_contents(self::FIXTURE_DIRECTORY . 'output/shaarli_with_tabs_and_spaces.txt');
+        $content = $content === false ? '' : trim($content);
+        $expected[0]['description'] = $content;
 
         $this->assertSame($expected, $result);
     }
@@ -68,6 +70,6 @@ class ParseShaarliWithTabsAndSpacesTest extends TestCase
 
     protected function tearDown(): void
     {
-        $this->decoder = null;
+        unset($this->decoder);
     }
 }

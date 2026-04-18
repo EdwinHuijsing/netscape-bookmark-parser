@@ -41,24 +41,29 @@ class NetscapeBookmarkEncoder
     /**
      * Encodes data into the given format.
      *
-     * @param mixed $data    Data to encode
-     * @param array $context Options that normalizers/encoders have access to
+     * @param list<array{
+     *              name: string,
+     *              dateCreated?: int|null,
+     *              dateModified?: int|null,
+     *              bookmarks: non-empty-list<
+     *                  non-empty-array{
+     *                      name: string|null,
+     *                      url: string|null,
+     *                      image?: string|null,
+     *                      tags?: string[]|null,
+     *                      description?: string|null,
+     *                      dateCreated?: int|null,
+     *                      dateModified?: int|null,
+     *                      public?: bool|null
+     *                  }
+     *              >
+     *         }> $data    Data to encode
+     * @param array<string, string|bool> $context Options that normalizers/encoders have access to
      *
      * @return string
      */
-    public function encode($data, array $context = []): string
+    public function encode(array $data, array $context = []): string
     {
-        if (!\is_array($data)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    'Argument 1 passed to %s::%s must be of type array, %s given',
-                    self::class,
-                    __FUNCTION__,
-                    \gettype($data)
-                )
-            );
-        }
-
         $result = self::HEADER;
         foreach ($data as $tag) {
             $result .= '<DT><H3';

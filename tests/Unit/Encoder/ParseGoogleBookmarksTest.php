@@ -27,6 +27,7 @@ class ParseGoogleBookmarksTest extends TestCase
             ],
             'description' => null,
             'dateCreated' => 1515515697,
+            'dateModified' => null,
             'public'      => null,
         ],
         [
@@ -38,6 +39,7 @@ class ParseGoogleBookmarksTest extends TestCase
             ],
             'description' => null,
             'dateCreated' => 1519067075,
+            'dateModified' => null,
             'public'      => null,
         ],
         [
@@ -49,6 +51,7 @@ class ParseGoogleBookmarksTest extends TestCase
             ],
             'description' => null,
             'dateCreated' => 1523996185,
+            'dateModified' => null,
             'public'      => null,
         ],
         [
@@ -60,6 +63,7 @@ class ParseGoogleBookmarksTest extends TestCase
             ],
             'description' => null,
             'dateCreated' => 1529505663,
+            'dateModified' => null,
             'public'      => null,
         ],
         [
@@ -71,6 +75,7 @@ class ParseGoogleBookmarksTest extends TestCase
             ],
             'description' => null,
             'dateCreated' => 1532442262,
+            'dateModified' => null,
             'public'      => null,
         ],
         [
@@ -82,15 +87,16 @@ class ParseGoogleBookmarksTest extends TestCase
             ],
             'description' => null,
             'dateCreated' => 1523996194,
+            'dateModified' => null,
             'public'      => null,
         ],
     ];
     // phpcs:enable
 
     /**
-     * @var NetscapeBookmarkDecoder|null
+     * @var NetscapeBookmarkDecoder $decoder
      */
-    private $decoder;
+    private NetscapeBookmarkDecoder $decoder;
 
     /**
      * Parse nested Google Bookmarks (directories and subdirectories).
@@ -98,7 +104,7 @@ class ParseGoogleBookmarksTest extends TestCase
     public function testParseNested(): void
     {
         $content = \file_get_contents(self::FIXTURE_DIRECTORY . 'input/google_bookmarks_nested.htm');
-        $result = $this->decoder->decode($content);
+        $result = $content === false ? $content : $this->decoder->decode($content);
 
         $this->assertSame(self::EXPECTED, $result);
     }
@@ -114,6 +120,6 @@ class ParseGoogleBookmarksTest extends TestCase
 
     protected function tearDown(): void
     {
-        $this->decoder = null;
+        unset($this->decoder);
     }
 }

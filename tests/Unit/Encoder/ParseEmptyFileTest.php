@@ -15,16 +15,17 @@ class ParseEmptyFileTest extends TestCase
     public const FIXTURE_DIRECTORY = __DIR__ . '/../../Fixtures/Encoder/';
 
     /**
-     * @var NetscapeBookmarkDecoder|null
+     * @var NetscapeBookmarkDecoder $decoder
      */
-    private $decoder;
+    private NetscapeBookmarkDecoder $decoder;
 
     /**
      * Parse empty file.
      */
     public function testParseEmptyFile(): void
     {
-        $content = file_get_contents(self::FIXTURE_DIRECTORY . 'input/empty.htm');
+        $temp = file_get_contents(self::FIXTURE_DIRECTORY . 'input/empty.htm');
+        $content = $temp === false ? '' : $temp;
 
         $result = $this->decoder->decode($content);
 
@@ -43,6 +44,6 @@ class ParseEmptyFileTest extends TestCase
 
     protected function tearDown(): void
     {
-        $this->decoder = null;
+        unset($this->decoder);
     }
 }

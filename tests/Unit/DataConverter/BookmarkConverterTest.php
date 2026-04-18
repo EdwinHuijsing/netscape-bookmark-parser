@@ -92,6 +92,6 @@ class BookmarkConverterTest extends TestCase
 
     protected function tearDown(): void
     {
-        $this->bookmarkDataConverter = null;
+        unset($this->bookmarkDataConverter);
     }
 }

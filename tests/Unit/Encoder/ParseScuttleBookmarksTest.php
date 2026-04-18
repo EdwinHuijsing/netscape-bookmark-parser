@@ -27,6 +27,7 @@ class ParseScuttleBookmarksTest extends TestCase
             ],
             'description'  => 'Multilingual Thesaurus of the European Union',
             'dateCreated'  => 1298020913,
+            'dateModified' => null,
             'public'   => null,
         ],
         [
@@ -38,6 +39,7 @@ class ParseScuttleBookmarksTest extends TestCase
             ],
             'description'  => null,
             'dateCreated'  => 1290688452,
+            'dateModified' => null,
             'public'   => null,
         ],
         [
@@ -49,6 +51,7 @@ class ParseScuttleBookmarksTest extends TestCase
             ],
             'description'  => '&quot;Durchsuchen Sie Millionen von SÃ¤tzen, die von anderen Menschen Ã¼bersetzt wurden.&quot;',
             'dateCreated'  => 1290691589,
+            'dateModified' => null,
             'public'   => null,
         ],
         [
@@ -60,6 +63,7 @@ class ParseScuttleBookmarksTest extends TestCase
             ],
             'description'  => "Database of the United Nation's German Translation Section. Every record contains at least one German term and a corresponding term usually in English. Most records also contain a French equivalent, some also a Spanish version. Not necessarily official.",
             'dateCreated'  => 1210915553,
+            'dateModified' => null,
             'public'   => null,
         ],
     ];
@@ -76,15 +80,16 @@ class ParseScuttleBookmarksTest extends TestCase
             ],
             'description'  => 'The best in funk, soul, jazz and rare groove vinyl<br>I have been writing about music in various forms (zines, newspapers, e-zines, blogs) since the mid-80’s. The Funky16Corners blog started in November of 2004 to focus on funk and soul vinyl. Since mid-2006, in addition to individual MP3 tracks, I have been posting mixes under the title Funky16Corners radio. Most MP3s and mixes will be available for a few weeks.',
             'dateCreated'  => 1491107880,
+            'dateModified' => null,
             'public'   => null,
         ],
     ];
     // phpcs:enable
 
     /**
-     * @var NetscapeBookmarkDecoder|null
+     * @var NetscapeBookmarkDecoder $decoder
      */
-    private $decoder;
+    private NetscapeBookmarkDecoder $decoder;
 
     /**
      * Parse bookmarks as exported by Scuttle.
@@ -92,7 +97,7 @@ class ParseScuttleBookmarksTest extends TestCase
     public function testParse(): void
     {
         $content = \file_get_contents(self::FIXTURE_DIRECTORY . 'input/scuttle.htm');
-        $result = $this->decoder->decode($content);
+        $result = $content === false ? $content : $this->decoder->decode($content);
 
         $this->assertSame(self::EXPECTED_1, $result);
     }
@@ -103,7 +108,7 @@ class ParseScuttleBookmarksTest extends TestCase
     public function testParseWithNewLine(): void
     {
         $content = \file_get_contents(self::FIXTURE_DIRECTORY . 'input/scuttle_new_line.htm');
-        $result = $this->decoder->decode($content);
+        $result = $content === false ? $content : $this->decoder->decode($content);
 
         $this->assertSame(self::EXPECTED_2, $result);
     }
@@ -119,6 +124,6 @@ class ParseScuttleBookmarksTest extends TestCase
 
     protected function tearDown(): void
     {
-        $this->decoder = null;
+        unset($this->decoder);
     }
 }

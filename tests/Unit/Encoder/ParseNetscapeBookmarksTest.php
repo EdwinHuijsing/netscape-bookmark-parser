@@ -28,6 +28,7 @@ class ParseNetscapeBookmarksTest extends TestCase
             ],
             'description'  => "Super-secret stuff you're not supposed to know about",
             'dateCreated'  => 971175336,
+            'dateModified' => null,
             'public'   => false,
         ],
         [
@@ -41,6 +42,7 @@ class ParseNetscapeBookmarksTest extends TestCase
             ],
             'description'  => null,
             'dateCreated'  => 1456433748,
+            'dateModified' => null,
             'public'   => true,
         ],
     ];
@@ -55,6 +57,7 @@ class ParseNetscapeBookmarksTest extends TestCase
             ],
             'description'  => "List:\n- item1\n- item2\n- item3",
             'dateCreated'  => 1456433741,
+            'dateModified' => null,
             'public'   => true,
         ],
         [
@@ -66,6 +69,7 @@ class ParseNetscapeBookmarksTest extends TestCase
             ],
             'description'  => "Nested lists:\n- list1\n  - item1.1\n  - item1.2\n  - item1.3\n- list2\n  - item2.1",
             'dateCreated'  => 1456433742,
+            'dateModified' => null,
             'public'   => true,
         ],
         [
@@ -77,6 +81,7 @@ class ParseNetscapeBookmarksTest extends TestCase
             ],
             'description'  => "List:\n- item1\n- item2\n\nParagraph number one.\n\nParagraph\nnumber\ntwo.",
             'dateCreated'  => 1456433747,
+            'dateModified' => null,
             'public'   => true,
         ],
     ];
@@ -93,6 +98,7 @@ class ParseNetscapeBookmarksTest extends TestCase
             ],
             'description'  => null,
             'dateCreated'  => 1456433741,
+            'dateModified' => null,
             'public'   => true,
         ],
         [
@@ -109,6 +115,7 @@ class ParseNetscapeBookmarksTest extends TestCase
             ],
             'description'  => null,
             'dateCreated'  => 1456433742,
+            'dateModified' => null,
             'public'   => true,
         ],
         [
@@ -125,6 +132,7 @@ class ParseNetscapeBookmarksTest extends TestCase
             ],
             'description'  => null,
             'dateCreated'  => 1456433747,
+            'dateModified' => null,
             'public'   => true,
         ],
         [
@@ -136,6 +144,7 @@ class ParseNetscapeBookmarksTest extends TestCase
             ],
             'description'  => 'First link of the second section',
             'dateCreated'  => 1454433742,
+            'dateModified' => null,
             'public'   => true,
         ],
         [
@@ -147,6 +156,7 @@ class ParseNetscapeBookmarksTest extends TestCase
             ],
             'description'  => 'Second link of the second section',
             'dateCreated'  => 1453233747,
+            'dateModified' => null,
             'public'   => true,
         ],
         [
@@ -160,6 +170,7 @@ class ParseNetscapeBookmarksTest extends TestCase
             ],
             'description'  => null,
             'dateCreated'  => 1454433742,
+            'dateModified' => null,
             'public'   => true,
         ],
         [
@@ -172,6 +183,7 @@ class ParseNetscapeBookmarksTest extends TestCase
             ],
             'description'  => null,
             'dateCreated'  => 1453233747,
+            'dateModified' => null,
             'public'   => true,
         ],
         [
@@ -183,6 +195,7 @@ class ParseNetscapeBookmarksTest extends TestCase
             ],
             'description'  => null,
             'dateCreated'  => 1456733741,
+            'dateModified' => null,
             'public'   => true,
         ],
     ];
@@ -199,15 +212,16 @@ class ParseNetscapeBookmarksTest extends TestCase
             ],
             'description'  => "For 10 years, a rogue fishing vessel and its crew plundered the world’s oceans, escaping repeated attempts of capture. Then a dramatic pursuit finally netted the one that got away.\n<A href=\"http://localhost.localdomain:8083/Shaarli/?JVvqCA\">\n<img src=\"http://localhost.localdomain:8083/Shaarli/cache/thumb/290ccda0deea6083ee613d358446103e/c975558ad43acdbd982ffafd8c01163d6c9ec5ca125901.jpg\"/>\n</A>",
             'dateCreated'  => 1591451445,
+            'dateModified' => null,
             'public'   => false,
         ],
     ];
     // phpcs:enable
 
     /**
-     * @var NetscapeBookmarkDecoder|null
+     * @var NetscapeBookmarkDecoder $decoder
      */
-    private $decoder;
+    private NetscapeBookmarkDecoder $decoder;
 
     /**
      * Parse a basic Netscape file.
@@ -215,7 +229,7 @@ class ParseNetscapeBookmarksTest extends TestCase
     public function testParseBasic(): void
     {
         $content = \file_get_contents(self::FIXTURE_DIRECTORY . 'input/netscape_basic.htm');
-        $result = $this->decoder->decode($content);
+        $result = $content === false ? $content : $this->decoder->decode($content);
 
         $this->assertSame(self::EXPECTED_1, $result);
     }
@@ -226,7 +240,7 @@ class ParseNetscapeBookmarksTest extends TestCase
     public function testParseMultilineDescriptions(): void
     {
         $content = \file_get_contents(self::FIXTURE_DIRECTORY . 'input/netscape_multiline.htm');
-        $result = $this->decoder->decode($content);
+        $result = $content === false ? $content : $this->decoder->decode($content);
 
         $this->assertSame(self::EXPECTED_2, $result);
     }
@@ -237,7 +251,7 @@ class ParseNetscapeBookmarksTest extends TestCase
     public function testParseNested(): void
     {
         $content = \file_get_contents(self::FIXTURE_DIRECTORY . 'input/netscape_nested.htm');
-        $result = $this->decoder->decode($content);
+        $result = $content === false ? $content : $this->decoder->decode($content);
 
         $this->assertSame(self::EXPECTED_3, $result);
     }
@@ -258,6 +272,7 @@ class ParseNetscapeBookmarksTest extends TestCase
                 'tags'  => [],
                 'description'  => null,
                 'dateCreated'  => null,
+                'dateModified' => null,
                 'public'   => null,
             ],
         ];
@@ -281,6 +296,7 @@ class ParseNetscapeBookmarksTest extends TestCase
                 'tags'  => [],
                 'description'  => null,
                 'dateCreated'  => null,
+                'dateModified' => null,
                 'public'   => null,
             ],
         ];
@@ -307,6 +323,7 @@ class ParseNetscapeBookmarksTest extends TestCase
                 ],
                 'description'  => null,
                 'dateCreated'  => null,
+                'dateModified' => null,
                 'public'   => null,
             ],
         ];
@@ -334,6 +351,7 @@ class ParseNetscapeBookmarksTest extends TestCase
                 ],
                 'description'  => null,
                 'dateCreated'  => null,
+                'dateModified' => null,
                 'public'   => null,
             ],
         ];
@@ -347,7 +365,7 @@ class ParseNetscapeBookmarksTest extends TestCase
     public function testParseExtended(): void
     {
         $content = \file_get_contents(self::FIXTURE_DIRECTORY . 'input/netscape_extended.htm');
-        $result = $this->decoder->decode($content);
+        $result = $content === false ? $content : $this->decoder->decode($content);
 
         $this->assertSame(self::EXPECTED_4, $result);
     }
@@ -363,6 +381,6 @@ class ParseNetscapeBookmarksTest extends TestCase
 
     protected function tearDown(): void
     {
-        $this->decoder = null;
+        unset($this->decoder);
     }
 }

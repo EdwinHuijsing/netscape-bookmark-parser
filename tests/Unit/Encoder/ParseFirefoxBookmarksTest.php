@@ -26,6 +26,7 @@ class ParseFirefoxBookmarksTest extends TestCase
             'tags'  => [],
             'description'  => null,
             'dateCreated'  => 1460294956,
+            'dateModified' => 1460294956,
             'public'   => null,
         ],
         [
@@ -35,6 +36,7 @@ class ParseFirefoxBookmarksTest extends TestCase
             'tags'  => [],
             'description'  => null,
             'dateCreated'  => 1460294956,
+            'dateModified' => 1460294957,
             'public'   => null,
         ],
         [
@@ -49,6 +51,7 @@ class ParseFirefoxBookmarksTest extends TestCase
             ],
             'description'  => 'netscape-bookmark-parser - a php script (function) to parse netscape format bookmark files',
             'dateCreated'  => 1463686279,
+            'dateModified' => 1463686279,
             'public'   => null,
         ],
         [
@@ -63,6 +66,7 @@ class ParseFirefoxBookmarksTest extends TestCase
             ],
             'description'  => null,
             'dateCreated'  => 1463686379,
+            'dateModified' => 1463686379,
             'public'   => null,
         ],
         [
@@ -78,6 +82,7 @@ class ParseFirefoxBookmarksTest extends TestCase
             ],
             'description'  => null,
             'dateCreated'  => 1463686400,
+            'dateModified' => 1463686400,
             'public'   => null,
         ],
         [
@@ -93,6 +98,7 @@ class ParseFirefoxBookmarksTest extends TestCase
             ],
             'description'  => 'The blog relating the daily life of web agency developers',
             'dateCreated'  => 1463686493,
+            'dateModified' => 1463686493,
             'public'   => null,
         ],
         [
@@ -107,6 +113,7 @@ class ParseFirefoxBookmarksTest extends TestCase
             ],
             'description'  => 'If running a Meetup feels like a full-time job, you&#39;re probably doing it wrong. Volunteering is important and you can make it work with some smart maneuvering.',
             'dateCreated'  => 1463686521,
+            'dateModified' => 1463686521,
             'public'   => null,
         ],
         [
@@ -123,6 +130,7 @@ class ParseFirefoxBookmarksTest extends TestCase
             ],
             'description'  => 'Let’s play a game. I’ll show you a picture and a couple videos—just watch the first five seconds or so—and you figure out&amp;#8230;',
             'dateCreated'  => 1463686613,
+            'dateModified' => 1463686613,
             'public'   => null,
         ],
         [
@@ -139,6 +147,7 @@ class ParseFirefoxBookmarksTest extends TestCase
             ],
             'description'  => 'wincompose - Compose Key for Windows',
             'dateCreated'  => 1463686711,
+            'dateModified' => 1463686711,
             'public'   => null,
         ],
         [
@@ -156,6 +165,7 @@ class ParseFirefoxBookmarksTest extends TestCase
             ],
             'description'  => 'A friendly introduction to the Mercurial DVCS by Joel Spolsky',
             'dateCreated'  => 1463686747,
+            'dateModified' => 1463686747,
             'public'   => null,
         ],
         [
@@ -172,6 +182,7 @@ class ParseFirefoxBookmarksTest extends TestCase
             ],
             'description'  => null,
             'dateCreated'  => 1463686825,
+            'dateModified' => 1463686825,
             'public'   => null,
         ],
         [
@@ -188,6 +199,7 @@ class ParseFirefoxBookmarksTest extends TestCase
             ],
             'description'  => null,
             'dateCreated'  => 1463686863,
+            'dateModified' => 1463686863,
             'public'   => null,
         ],
         [
@@ -206,6 +218,7 @@ class ParseFirefoxBookmarksTest extends TestCase
             ],
             'description'  => null,
             'dateCreated'  => 1463686918,
+            'dateModified' => 1463686918,
             'public'   => null,
         ],
         [
@@ -220,6 +233,7 @@ class ParseFirefoxBookmarksTest extends TestCase
             ],
             'description'  => null,
             'dateCreated'  => 1463687035,
+            'dateModified' => 1463687035,
             'public'   => null,
         ],
         [
@@ -235,6 +249,7 @@ class ParseFirefoxBookmarksTest extends TestCase
             ],
             'description'  => null,
             'dateCreated'  => 1463687183,
+            'dateModified' => 1463687183,
             'public'   => null,
         ],
         [
@@ -251,6 +266,7 @@ class ParseFirefoxBookmarksTest extends TestCase
             ],
             'description'  => null,
             'dateCreated'  => 1463687293,
+            'dateModified' => 1463687293,
             'public'   => null,
         ],
         [
@@ -265,6 +281,7 @@ class ParseFirefoxBookmarksTest extends TestCase
             ],
             'description'  => null,
             'dateCreated'  => 1463687380,
+            'dateModified' => 1463687380,
             'public'   => null,
         ],
         [
@@ -280,6 +297,7 @@ class ParseFirefoxBookmarksTest extends TestCase
             ],
             'description'  => null,
             'dateCreated'  => 1463687466,
+            'dateModified' => 1463687466,
             'public'   => null,
         ],
         [
@@ -295,6 +313,7 @@ class ParseFirefoxBookmarksTest extends TestCase
             ],
             'description'  => null,
             'dateCreated'  => 1463687501,
+            'dateModified' => 1463687501,
             'public'   => null,
         ],
         [
@@ -310,6 +329,7 @@ class ParseFirefoxBookmarksTest extends TestCase
             ],
             'description'  => null,
             'dateCreated'  => 1463687585,
+            'dateModified' => 1463687585,
             'public'   => null,
         ],
         [
@@ -326,6 +346,7 @@ class ParseFirefoxBookmarksTest extends TestCase
             ],
             'description'  => 'Opt out of global data surveillance programs like PRISM, XKeyscore and Tempora. Help make mass surveillance of entire populations uneconomical! We all have a right to privacy, which you can exercise today by encrypting your communications and ending your reliance on proprietary services.',
             'dateCreated'  => 1463687628,
+            'dateModified' => 1463687628,
             'public'   => null,
         ],
         [
@@ -340,6 +361,7 @@ class ParseFirefoxBookmarksTest extends TestCase
             ],
             'description'  => 'Fractal Flowchart - Spiked Math Comic - A daily math webcomic meant to entertain and humor the geek in you...',
             'dateCreated'  => 1463687722,
+            'dateModified' => 1463687722,
             'public'   => null,
         ],
         [
@@ -349,6 +371,7 @@ class ParseFirefoxBookmarksTest extends TestCase
             'tags'  => [],
             'description'  => null,
             'dateCreated'  => 1460294956,
+            'dateModified' => 1460294956,
             'public'   => null,
         ],
         [
@@ -358,6 +381,7 @@ class ParseFirefoxBookmarksTest extends TestCase
             'tags'  => [],
             'description'  => null,
             'dateCreated'  => 1460294956,
+            'dateModified' => 1460294956,
             'public'   => null,
         ],
     ];
@@ -370,6 +394,7 @@ class ParseFirefoxBookmarksTest extends TestCase
             'tags'  => [],
             'description'  => null,
             'dateCreated'  => 1460294956,
+            'dateModified' => 1460294956,
             'public'   => null,
         ],
         [
@@ -379,6 +404,7 @@ class ParseFirefoxBookmarksTest extends TestCase
             'tags'  => [],
             'description'  => null,
             'dateCreated'  => 1460294956,
+            'dateModified' => 1460294957,
             'public'   => null,
         ],
         [
@@ -397,6 +423,7 @@ class ParseFirefoxBookmarksTest extends TestCase
             ],
             'description'  => null,
             'dateCreated'  => 1463686918,
+            'dateModified' => 1463686918,
             'public'   => null,
         ],
         [
@@ -412,6 +439,7 @@ class ParseFirefoxBookmarksTest extends TestCase
             ],
             'description'  => 'The blog relating the daily life of web agency developers',
             'dateCreated'  => 1463686493,
+            'dateModified' => 1463686493,
             'public'   => null,
         ],
         [
@@ -426,6 +454,7 @@ class ParseFirefoxBookmarksTest extends TestCase
             ],
             'description'  => null,
             'dateCreated'  => 1463687035,
+            'dateModified' => 1463687035,
             'public'   => null,
         ],
         [
@@ -441,6 +470,7 @@ class ParseFirefoxBookmarksTest extends TestCase
             ],
             'description'  => null,
             'dateCreated'  => 1463687585,
+            'dateModified' => 1463687585,
             'public'   => null,
         ],
         [
@@ -455,6 +485,7 @@ class ParseFirefoxBookmarksTest extends TestCase
             ],
             'description'  => 'Fractal Flowchart - Spiked Math Comic - A daily math webcomic meant to entertain and humor the geek in you...',
             'dateCreated'  => 1463687722,
+            'dateModified' => 1463687722,
             'public'   => null,
         ],
         [
@@ -469,6 +500,7 @@ class ParseFirefoxBookmarksTest extends TestCase
             ],
             'description'  => null,
             'dateCreated'  => 1463686379,
+            'dateModified' => 1463686379,
             'public'   => null,
         ],
         [
@@ -485,6 +517,7 @@ class ParseFirefoxBookmarksTest extends TestCase
             ],
             'description'  => 'Let’s play a game. I’ll show you a picture and a couple videos—just watch the first five seconds or so—and you figure out&amp;#8230;',
             'dateCreated'  => 1463686613,
+            'dateModified' => 1463686613,
             'public'   => null,
         ],
         [
@@ -502,6 +535,7 @@ class ParseFirefoxBookmarksTest extends TestCase
             ],
             'description'  => 'A friendly introduction to the Mercurial DVCS by Joel Spolsky',
             'dateCreated'  => 1463686747,
+            'dateModified' => 1463686747,
             'public'   => null,
         ],
         [
@@ -518,6 +552,7 @@ class ParseFirefoxBookmarksTest extends TestCase
             ],
             'description'  => null,
             'dateCreated'  => 1463686825,
+            'dateModified' => 1463686825,
             'public'   => null,
         ],
         [
@@ -531,6 +566,7 @@ class ParseFirefoxBookmarksTest extends TestCase
             ],
             'description'  => null,
             'dateCreated'  => 1463687380,
+            'dateModified' => 1463687380,
             'public'   => null,
         ],
         [
@@ -546,6 +582,7 @@ class ParseFirefoxBookmarksTest extends TestCase
             ],
             'description'  => null,
             'dateCreated'  => 1463687501,
+            'dateModified' => 1463687501,
             'public'   => null,
         ],
         [
@@ -559,6 +596,7 @@ class ParseFirefoxBookmarksTest extends TestCase
             ],
             'description'  => 'netscape-bookmark-parser - a php script (function) to parse netscape format bookmark files',
             'dateCreated'  => 1463686279,
+            'dateModified' => 1463686279,
             'public'   => null,
         ],
         [
@@ -572,6 +610,7 @@ class ParseFirefoxBookmarksTest extends TestCase
             ],
             'description'  => null,
             'dateCreated'  => 1463686400,
+            'dateModified' => 1463686400,
             'public'   => null,
         ],
         [
@@ -587,6 +626,7 @@ class ParseFirefoxBookmarksTest extends TestCase
             ],
             'description'  => null,
             'dateCreated'  => 1463687466,
+            'dateModified' => 1463687466,
             'public'   => null,
         ],
         [
@@ -601,6 +641,7 @@ class ParseFirefoxBookmarksTest extends TestCase
             ],
             'description'  => 'If running a Meetup feels like a full-time job, you&#39;re probably doing it wrong. Volunteering is important and you can make it work with some smart maneuvering.',
             'dateCreated'  => 1463686521,
+            'dateModified' => 1463686521,
             'public'   => null,
         ],
         [
@@ -617,6 +658,7 @@ class ParseFirefoxBookmarksTest extends TestCase
             ],
             'description'  => 'wincompose - Compose Key for Windows',
             'dateCreated'  => 1463686711,
+            'dateModified' => 1463686711,
             'public'   => null,
         ],
         [
@@ -633,6 +675,7 @@ class ParseFirefoxBookmarksTest extends TestCase
             ],
             'description'  => null,
             'dateCreated'  => 1463686863,
+            'dateModified' => 1463686863,
             'public'   => null,
         ],
         [
@@ -649,6 +692,7 @@ class ParseFirefoxBookmarksTest extends TestCase
             ],
             'description'  => null,
             'dateCreated'  => 1463687293,
+            'dateModified' => 1463687293,
             'public'   => null,
         ],
         [
@@ -665,6 +709,7 @@ class ParseFirefoxBookmarksTest extends TestCase
             ],
             'description'  => 'Opt out of global data surveillance programs like PRISM, XKeyscore and Tempora. Help make mass surveillance of entire populations uneconomical! We all have a right to privacy, which you can exercise today by encrypting your communications and ending your reliance on proprietary services.',
             'dateCreated'  => 1463687628,
+            'dateModified' => 1463687628,
             'public'   => null,
         ],
         [
@@ -680,6 +725,7 @@ class ParseFirefoxBookmarksTest extends TestCase
             ],
             'description'  => null,
             'dateCreated'  => 1463687183,
+            'dateModified' => 1463687183,
             'public'   => null,
         ],
         [
@@ -689,6 +735,7 @@ class ParseFirefoxBookmarksTest extends TestCase
             'tags'  => [],
             'description'  => null,
             'dateCreated'  => 1460294956,
+            'dateModified' => 1460294956,
             'public'   => null,
         ],
         [
@@ -698,15 +745,16 @@ class ParseFirefoxBookmarksTest extends TestCase
             'tags'  => [],
             'description'  => null,
             'dateCreated'  => 1460294956,
+            'dateModified' => 1460294956,
             'public'   => null,
         ],
     ];
     // phpcs:enable
 
     /**
-     * @var NetscapeBookmarkDecoder|null
+     * @var NetscapeBookmarkDecoder $decoder
      */
-    private $decoder;
+    private NetscapeBookmarkDecoder $decoder;
 
     /**
      * Parse flat Firefox bookmarks (no directories).
@@ -714,7 +762,7 @@ class ParseFirefoxBookmarksTest extends TestCase
     public function testParseFlat(): void
     {
         $content = \file_get_contents(self::FIXTURE_DIRECTORY . 'input/firefox_flat.htm');
-        $result = $this->decoder->decode($content);
+        $result = $content === false ? $content : $this->decoder->decode($content);
 
         $this->assertSame(self::EXPECTED_1, $result);
     }
@@ -725,7 +773,7 @@ class ParseFirefoxBookmarksTest extends TestCase
     public function testParseNested(): void
     {
         $content = \file_get_contents(self::FIXTURE_DIRECTORY . 'input/firefox_nested.htm');
-        $result = $this->decoder->decode($content);
+        $result = $content === false ? $content : $this->decoder->decode($content);
 
         $this->assertSame(self::EXPECTED_2, $result);
     }
@@ -745,6 +793,6 @@ class ParseFirefoxBookmarksTest extends TestCase
 
     protected function tearDown(): void
     {
-        $this->decoder = null;
+        unset($this->decoder);
     }
 }

@@ -32,6 +32,7 @@ class NetscapeBookmarkParserTest extends TestCase
             'tags'        => [],
             'description' => null,
             'dateCreated' => 1466009029,
+            'dateModified' => null,
             'public'      => null,
         ],
         [
@@ -41,6 +42,7 @@ class NetscapeBookmarkParserTest extends TestCase
             'tags'        => [],
             'description' => null,
             'dateCreated' => 1466009059,
+            'dateModified' => null,
             'public'      => null,
         ],
         [
@@ -50,6 +52,7 @@ class NetscapeBookmarkParserTest extends TestCase
             'tags'        => [],
             'description' => null,
             'dateCreated' => 1466009167,
+            'dateModified' => null,
             'public'      => null,
         ],
         [
@@ -59,6 +62,7 @@ class NetscapeBookmarkParserTest extends TestCase
             'tags'        => [],
             'description' => null,
             'dateCreated' => 1466009412,
+            'dateModified' => null,
             'public'      => null,
         ],
         [
@@ -68,6 +72,7 @@ class NetscapeBookmarkParserTest extends TestCase
             'tags'        => [],
             'description' => null,
             'dateCreated' => 1466009435,
+            'dateModified' => null,
             'public'      => null,
         ],
         [
@@ -77,6 +82,7 @@ class NetscapeBookmarkParserTest extends TestCase
             'tags'        => [],
             'description' => null,
             'dateCreated' => 1466009639,
+            'dateModified' => null,
             'public'      => null,
         ],
         [
@@ -86,6 +92,7 @@ class NetscapeBookmarkParserTest extends TestCase
             'tags'        => [],
             'description' => null,
             'dateCreated' => 1466009667,
+            'dateModified' => null,
             'public'      => null,
         ],
         [
@@ -95,6 +102,7 @@ class NetscapeBookmarkParserTest extends TestCase
             'tags'        => [],
             'description' => null,
             'dateCreated' => 1466010140,
+            'dateModified' => null,
             'public'      => null,
         ],
         [
@@ -104,15 +112,16 @@ class NetscapeBookmarkParserTest extends TestCase
             'tags'        => [],
             'description' => null,
             'dateCreated' => 1466010205,
+            'dateModified' => null,
             'public'      => null,
         ],
     ];
     // phpcs:enable
 
     /**
-     * @var NetscapeBookmarkParser|null
+     * @var NetscapeBookmarkParser $parser
      */
-    private $parser;
+    private NetscapeBookmarkParser $parser;
 
     // --------------------------------------------------
     // Business Logic
@@ -130,7 +139,7 @@ class NetscapeBookmarkParserTest extends TestCase
     {
         $filePath = self::FIXTURE_DIRECTORY . 'input/chromium_flat.htm';
         $data = file_get_contents($filePath);
-        $result = $this->parser->parseString($data);
+        $result = $data === false ? $data : $this->parser->parseString($data);
 
         $this->assertSame(self::EXPECTED_1, $result);
     }
@@ -146,6 +155,6 @@ class NetscapeBookmarkParserTest extends TestCase
 
     protected function tearDown(): void
     {
-        $this->parser = null;
+        unset($this->parser);
     }
 }

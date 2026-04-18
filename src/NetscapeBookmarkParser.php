@@ -15,9 +15,8 @@ use Shaarli\NetscapeBookmarkParser\Encoder\NetscapeBookmarkEncoder;
  */
 class NetscapeBookmarkParser
 {
-    public const DEPRECATION_VERSION = '4.0';
-
-    private $defaultContext = [
+    /** @var array<string, bool|string> $defaultContext */
+    private array $defaultContext = [
         NetscapeBookmarkDecoder::KEEP_NESTED_TAGS => true,
         NetscapeBookmarkDecoder::NORMALIZE_DATES  => true,
         NetscapeBookmarkDecoder::DATE_RANGE       => '30 years',
@@ -51,7 +50,7 @@ class NetscapeBookmarkParser
      * Most methods here are deprecated as it is recommended to implement Encoder and Decoder
      * directly for your use case.
      *
-     * @param array                $defaultContext
+     * @param array<string, bool|string> $defaultContext
      * @param LoggerInterface|null $logger
      */
     public function __construct(array $defaultContext = [], LoggerInterface $logger = null)
@@ -69,20 +68,39 @@ class NetscapeBookmarkParser
      *
      * @param string $filePath Bookmark file to parse
      *
-     * @return array An associative array containing parsed links
+     * @return list<array{
+     *              name: string|null,
+     *              url: string|null,
+     *              image: string|null,
+     *              tags: string[]|null,
+     *              description: string|null,
+     *              dateCreated: int|null,
+     *              dateModified: int|null,
+     *              public: bool|null
+     *        }> An associative array containing parsed links
      * @throws \Exception
      */
     public function parseFile(string $filePath): array
     {
         $this->logger->info('Starting to parse ' . $filePath);
+        $content = file_get_contents($filePath);
 
-        return $this->decoder->decode(file_get_contents($filePath));
+        return $content === false ? [] : $this->decoder->decode($content);
     }
 
     /**
      * Exports data to Netscape bookmark format file
      *
-     * @param array  $data
+     * @param list<array{
+     *              name: string|null,
+     *              url: string|null,
+     *              image?: string|null,
+     *              tags?: string[]|null,
+     *              description?: string|null,
+     *              dateCreated?: int|null,
+     *              dateModified?: int|null,
+     *              public?: bool|null
+     *        }> $data
      * @param string $filePath
      *
      * @return string A string containing serialized data
@@ -105,130 +123,21 @@ class NetscapeBookmarkParser
      *
      * @param string $data
      *
-     * @return array
+      * @return list<array{
+     *              name: string|null,
+     *              url: string|null,
+     *              image: string|null,
+     *              tags: string[]|null,
+     *              description: string|null,
+     *              dateCreated: int|null,
+     *              dateModified: int|null,
+     *              public: bool|null
+     *        }>
+     *
      * @throws \Exception
      */
     public function parseString(string $data): array
     {
         return $this->decoder->decode($data);
-    }
-
-    /**
-     * @deprecated
-     */
-    public function parseDate(string $date, bool $normalizeDates, string $dateRange): int
-    {
-        @trigger_error(
-            sprintf(
-                'Method "%s()" is deprecated and will be removed in version %s',
-                __FUNCTION__,
-                self::DEPRECATION_VERSION
-            ),
-            \E_USER_DEPRECATED
-        );
-
-        return $this->decoder->parseDate($date, $normalizeDates, $dateRange);
-    }
-
-    /**
-     * @deprecated
-     */
-    public function normalizeDate(string $epoch, string $dateRange): int
-    {
-        @trigger_error(
-            sprintf(
-                'Method "%s()" is deprecated and will be removed in version %s',
-                __FUNCTION__,
-                self::DEPRECATION_VERSION
-            ),
-            \E_USER_DEPRECATED
-        );
-
-        return $this->decoder->normalizeDate($epoch, $dateRange);
-    }
-
-    /**
-     * @deprecated
-     */
-    public function parseBoolean(string $value): bool
-    {
-        @trigger_error(
-            sprintf(
-                'Method "%s()" is deprecated and will be removed in version %s',
-                __FUNCTION__,
-                self::DEPRECATION_VERSION
-            ),
-            \E_USER_DEPRECATED
-        );
-
-        return $this->decoder->parseBoolean($value);
-    }
-
-    /**
-     * @deprecated
-     */
-    public static function sanitizeString(string $bookmark): string
-    {
-        @trigger_error(
-            sprintf(
-                'Method "%s()" is deprecated and will be removed in version %s',
-                __FUNCTION__,
-                self::DEPRECATION_VERSION
-            ),
-            \E_USER_DEPRECATED
-        );
-
-        return NetscapeBookmarkDecoder::sanitizeString($bookmark);
-    }
-
-    /**
-     * @deprecated
-     */
-    public static function splitTagString(string $tagString, string $separator): array
-    {
-        @trigger_error(
-            sprintf(
-                'Method "%s()" is deprecated and will be removed in version %s',
-                __FUNCTION__,
-                self::DEPRECATION_VERSION
-            ),
-            \E_USER_DEPRECATED
-        );
-
-        return NetscapeBookmarkDecoder::splitTagString($tagString, $separator);
-    }
-
-    /**
-     * @deprecated
-     */
-    public static function sanitizeTags(string $tagString): array
-    {
-        @trigger_error(
-            sprintf(
-                'Method "%s()" is deprecated and will be removed in version %s',
-                __FUNCTION__,
-                self::DEPRECATION_VERSION
-            ),
-            \E_USER_DEPRECATED
-        );
-
-        return NetscapeBookmarkDecoder::sanitizeTags($tagString);
-    }
-
-    /**
-     * @deprecated
-     */
-    public static function flattenTagsList(array $groupedTags): array
-    {
-        @trigger_error(
-            sprintf(
-                'Method "%s()" is deprecated and will be removed in version %s',
-                __FUNCTION__,
-                self::DEPRECATION_VERSION
-            ),
-            \E_USER_DEPRECATED
-        );
-
-        return NetscapeBookmarkDecoder::flattenTagsList($groupedTags);
     }
 }

@@ -24,17 +24,21 @@ class BookmarksDataFormatterTest extends TestCase
     private const FIXTURE_1 = [
         [
             'name' => 'missing tag',
+            'url'  => null
         ],
         [
             'name' => 'tango',
+            'url'  => null,
             'tags' => ['foo'],
         ],
         [
             'name' => 'tangoman',
+            'url'  => null,
             'tags' => ['bar'],
         ],
         [
             'name' => 'foobar',
+            'url'  => null,
             'tags' => [
                 'foo',
                 'bar',
@@ -45,9 +49,12 @@ class BookmarksDataFormatterTest extends TestCase
     private const EXPECTED_1 = [
         [
             'name'      => 'undefined',
+            'dateCreated' => null,
+            'dateModified' => null,
             'bookmarks' => [
                 [
                     'name' => 'missing tag',
+                    'url'  => null,
                     'tags' => [
                         'undefined',
                     ],
@@ -56,15 +63,19 @@ class BookmarksDataFormatterTest extends TestCase
         ],
         [
             'name'      => 'foo',
+            'dateCreated' => null,
+            'dateModified' => null,
             'bookmarks' => [
                 [
                     'name' => 'tango',
+                    'url'  => null,
                     'tags' => [
                         'foo',
                     ],
                 ],
                 [
                     'name' => 'foobar',
+                    'url'  => null,
                     'tags' => [
                         'foo',
                         'bar',
@@ -74,15 +85,19 @@ class BookmarksDataFormatterTest extends TestCase
         ],
         [
             'name'      => 'bar',
+            'dateCreated' => null,
+            'dateModified' => null,
             'bookmarks' => [
                 [
                     'name' => 'tangoman',
+                    'url'  => null,
                     'tags' => [
                         'bar',
                     ],
                 ],
                 [
                     'name' => 'foobar',
+                    'url'  => null,
                     'tags' => [
                         'foo',
                         'bar',
@@ -93,9 +108,9 @@ class BookmarksDataFormatterTest extends TestCase
     ];
 
     /**
-     * @var BookmarksDataFormatter|null
+     * @var BookmarksDataFormatter $bookmarksDataFormatter
      */
-    private $bookmarksDataFormatter;
+    private BookmarksDataFormatter $bookmarksDataFormatter;
 
     // --------------------------------------------------
     // Exception
@@ -142,6 +157,6 @@ class BookmarksDataFormatterTest extends TestCase
 
     protected function tearDown(): void
     {
-        $this->bookmarksDataFormatter = null;
+        unset($this->bookmarksDataFormatter);
     }
 }

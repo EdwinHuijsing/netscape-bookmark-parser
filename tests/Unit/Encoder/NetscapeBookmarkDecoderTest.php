@@ -10,9 +10,9 @@ use Shaarli\NetscapeBookmarkParser\Encoder\NetscapeBookmarkDecoder;
 class NetscapeBookmarkDecoderTest extends TestCase
 {
     /**
-     * @var NetscapeBookmarkDecoder|null
+     * @var NetscapeBookmarkDecoder $decoder
      */
-    private $decoder;
+    private NetscapeBookmarkDecoder $decoder;
 
     /**
      * Parse boolean attribute values evaluating to true.
@@ -228,6 +228,6 @@ class NetscapeBookmarkDecoderTest extends TestCase
 
     protected function tearDown(): void
     {
-        $this->decoder = null;
+        unset($this->decoder);
     }
 }

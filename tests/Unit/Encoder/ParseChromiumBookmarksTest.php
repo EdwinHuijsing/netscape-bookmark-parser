@@ -26,6 +26,7 @@ class ParseChromiumBookmarksTest extends TestCase
             'tags'        => [],
             'description' => null,
             'dateCreated' => 1466009029,
+            'dateModified' => null,
             'public'      => null,
         ],
         [
@@ -35,6 +36,7 @@ class ParseChromiumBookmarksTest extends TestCase
             'tags'        => [],
             'description' => null,
             'dateCreated' => 1466009059,
+            'dateModified' => null,
             'public'      => null,
         ],
         [
@@ -44,6 +46,7 @@ class ParseChromiumBookmarksTest extends TestCase
             'tags'        => [],
             'description' => null,
             'dateCreated' => 1466009167,
+            'dateModified' => null,
             'public'      => null,
         ],
         [
@@ -53,6 +56,7 @@ class ParseChromiumBookmarksTest extends TestCase
             'tags'        => [],
             'description' => null,
             'dateCreated' => 1466009412,
+            'dateModified' => null,
             'public'      => null,
         ],
         [
@@ -62,6 +66,7 @@ class ParseChromiumBookmarksTest extends TestCase
             'tags'        => [],
             'description' => null,
             'dateCreated' => 1466009435,
+            'dateModified' => null,
             'public'      => null,
         ],
         [
@@ -71,6 +76,7 @@ class ParseChromiumBookmarksTest extends TestCase
             'tags'        => [],
             'description' => null,
             'dateCreated' => 1466009639,
+            'dateModified' => null,
             'public'      => null,
         ],
         [
@@ -80,6 +86,7 @@ class ParseChromiumBookmarksTest extends TestCase
             'tags'        => [],
             'description' => null,
             'dateCreated' => 1466009667,
+            'dateModified' => null,
             'public'      => null,
         ],
         [
@@ -89,6 +96,7 @@ class ParseChromiumBookmarksTest extends TestCase
             'tags'        => [],
             'description' => null,
             'dateCreated' => 1466010140,
+            'dateModified' => null,
             'public'      => null,
         ],
         [
@@ -98,6 +106,7 @@ class ParseChromiumBookmarksTest extends TestCase
             'tags'        => [],
             'description' => null,
             'dateCreated' => 1466010205,
+            'dateModified' => null,
             'public'      => null,
         ],
     ];
@@ -113,6 +122,7 @@ class ParseChromiumBookmarksTest extends TestCase
             ],
             'description' => null,
             'dateCreated' => 1466010266,
+            'dateModified' => null,
             'public'      => null,
         ],
         [
@@ -122,6 +132,7 @@ class ParseChromiumBookmarksTest extends TestCase
             'tags'        => [],
             'description' => null,
             'dateCreated' => 1466009412,
+            'dateModified' => null,
             'public'      => null,
         ],
         [
@@ -131,6 +142,7 @@ class ParseChromiumBookmarksTest extends TestCase
             'tags'        => [],
             'description' => null,
             'dateCreated' => 1466009435,
+            'dateModified' => null,
             'public'      => null,
         ],
         [
@@ -140,6 +152,7 @@ class ParseChromiumBookmarksTest extends TestCase
             'tags'        => [],
             'description' => null,
             'dateCreated' => 1466010205,
+            'dateModified' => null,
             'public'      => null,
         ],
         [
@@ -152,6 +165,7 @@ class ParseChromiumBookmarksTest extends TestCase
             ],
             'description' => null,
             'dateCreated' => 1466013084,
+            'dateModified' => null,
             'public'      => null,
         ],
         [
@@ -164,6 +178,7 @@ class ParseChromiumBookmarksTest extends TestCase
             ],
             'description' => null,
             'dateCreated' => 1466013093,
+            'dateModified' => null,
             'public'      => null,
         ],
         [
@@ -176,6 +191,7 @@ class ParseChromiumBookmarksTest extends TestCase
             ],
             'description' => null,
             'dateCreated' => 1466011820,
+            'dateModified' => null,
             'public'      => null,
         ],
         [
@@ -188,6 +204,7 @@ class ParseChromiumBookmarksTest extends TestCase
             ],
             'description' => null,
             'dateCreated' => 1466012966,
+            'dateModified' => null,
             'public'      => null,
         ],
         [
@@ -200,6 +217,7 @@ class ParseChromiumBookmarksTest extends TestCase
             ],
             'description' => null,
             'dateCreated' => 1466012980,
+            'dateModified' => null,
             'public'      => null,
         ],
         [
@@ -211,6 +229,7 @@ class ParseChromiumBookmarksTest extends TestCase
             ],
             'description' => null,
             'dateCreated' => 1466011676,
+            'dateModified' => null,
             'public'      => null,
         ],
         [
@@ -222,6 +241,7 @@ class ParseChromiumBookmarksTest extends TestCase
             ],
             'description' => null,
             'dateCreated' => 1466011763,
+            'dateModified' => null,
             'public'      => null,
         ],
         [
@@ -233,6 +253,7 @@ class ParseChromiumBookmarksTest extends TestCase
             ],
             'description' => null,
             'dateCreated' => 1466011755,
+            'dateModified' => null,
             'public'      => null,
         ],
         [
@@ -244,6 +265,7 @@ class ParseChromiumBookmarksTest extends TestCase
             ],
             'description' => null,
             'dateCreated' => 1466011780,
+            'dateModified' => null,
             'public'      => null,
         ],
         [
@@ -257,6 +279,7 @@ class ParseChromiumBookmarksTest extends TestCase
             ],
             'description' => null,
             'dateCreated' => 1466011739,
+            'dateModified' => null,
             'public'      => null,
         ],
         [
@@ -268,6 +291,7 @@ class ParseChromiumBookmarksTest extends TestCase
             ],
             'description' => null,
             'dateCreated' => 1466011652,
+            'dateModified' => null,
             'public'      => null,
         ],
         [
@@ -279,6 +303,7 @@ class ParseChromiumBookmarksTest extends TestCase
             ],
             'description' => null,
             'dateCreated' => 1466011661,
+            'dateModified' => null,
             'public'      => null,
         ],
         [
@@ -290,6 +315,7 @@ class ParseChromiumBookmarksTest extends TestCase
             ],
             'description' => null,
             'dateCreated' => 1466012934,
+            'dateModified' => null,
             'public'      => null,
         ],
         [
@@ -301,15 +327,16 @@ class ParseChromiumBookmarksTest extends TestCase
             ],
             'description' => null,
             'dateCreated' => 1466013448,
+            'dateModified' => null,
             'public'      => null,
         ],
     ];
     // phpcs:enable
 
     /**
-     * @var NetscapeBookmarkDecoder|null
+     * @var NetscapeBookmarkDecoder $decoder
      */
-    private $decoder;
+    private NetscapeBookmarkDecoder $decoder;
 
     /**
      * Parse flat Chromium bookmarks (no directories).
@@ -317,7 +344,7 @@ class ParseChromiumBookmarksTest extends TestCase
     public function testParseFlat(): void
     {
         $content = \file_get_contents(self::FIXTURE_DIRECTORY . 'input/chromium_flat.htm');
-        $result = $this->decoder->decode($content);
+        $result = $content === false ? $content : $this->decoder->decode($content);
 
         $this->assertSame(self::EXPECTED_1, $result);
     }
@@ -328,7 +355,7 @@ class ParseChromiumBookmarksTest extends TestCase
     public function testParseNested(): void
     {
         $content = \file_get_contents(self::FIXTURE_DIRECTORY . 'input/chromium_nested.htm');
-        $result = $this->decoder->decode($content);
+        $result = $content === false ? $content : $this->decoder->decode($content);
 
         $this->assertSame(self::EXPECTED_2, $result);
     }
@@ -344,6 +371,6 @@ class ParseChromiumBookmarksTest extends TestCase
 
     protected function tearDown(): void
     {
-        $this->decoder = null;
+        unset($this->decoder);
     }
 }

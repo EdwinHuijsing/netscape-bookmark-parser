@@ -32,18 +32,18 @@ interface DataConverterInterface
     /**
      * Convert source array to destination format.
      *
-     * @param array $source Source array to be converted
+     * @param array<string, mixed> $source Source array to be converted
      *
-     * @return array
+     * @return array<string, mixed>
      */
     public function convert(array $source): array;
 
     /**
      * Reverse convert back to original array.
      *
-     * @param array $source Source array to be converted again
+     * @param array<string, mixed> $source Source array to be converted again
      *
-     * @return array
+     * @return array<string, mixed>
      */
     public function reverseConvert(array $source): array;
 }

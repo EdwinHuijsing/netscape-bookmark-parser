@@ -39,18 +39,23 @@ class NetscapeBookmarkDecoder
     public const TRUE_PATTERN = '1|\+|array|checked|ok|okay|on|one|t|true|y|yes';
     public const FALSE_PATTERN = '-|0|die|empty|exit|f|false|n|neg|nil|no|null|off|void|zero';
 
-    private $defaultContext = [
+    /** @var array<string, bool|string> $defaultContext */
+    private array $defaultContext = [
         self::KEEP_NESTED_TAGS => self::DEFAULT_KEEP_NESTED_TAGS,
         self::NORMALIZE_DATES  => self::DEFAULT_NORMALIZE_DATES,
         self::DATE_RANGE       => self::DEFAULT_DATE_RANGE,
     ];
 
     /**
-     * @var LoggerInterface
+     * @var LoggerInterface $logger
      */
     private $logger;
 
-    public function __construct(array $defaultContext = [], LoggerInterface $logger = null)
+    /**
+     * @param array<string, bool|string> $defaultContext
+     * @param LoggerInterface|null       $logger
+     */
+    public function __construct(array $defaultContext = [], ?LoggerInterface $logger = null)
     {
         $this->defaultContext = array_merge($this->defaultContext, $defaultContext);
         $this->logger = $logger ?? new NullLogger();
@@ -94,7 +99,7 @@ class NetscapeBookmarkDecoder
      * }
      *
      * @param string $data    The encoded string containing Netscape bookmarks
-     * @param array  $context An optional set of options for the decoder; see below
+     * @param array<string, bool|string>  $context An optional set of options for the decoder; see below
      *
      * The $context array is a simple key=>value array, with the following supported keys:
      *
@@ -107,31 +112,57 @@ class NetscapeBookmarkDecoder
      * date_range: string
      *     Delta used to compute the "acceptable" date/time interval
      *
-     * @return array An associative array containing parsed links
+     * @return list<array{
+     *              name: string|null,
+     *              url: string|null,
+     *              image: string|null,
+     *              tags: string[]|null,
+     *              description: string|null,
+     *              dateCreated: int|null,
+     *              dateModified: int|null,
+     *              public: bool|null
+     *        }> An associative array containing parsed links
      *
      * @throws \Exception
      */
     public function decode(string $data, array $context = []): array
     {
+        /** @var bool $keepNestedTags */
         $keepNestedTags = $context[self::KEEP_NESTED_TAGS] ?? $this->defaultContext[self::KEEP_NESTED_TAGS];
+        /** @var bool $normalizeDates */
         $normalizeDates = $context[self::NORMALIZE_DATES] ?? $this->defaultContext[self::NORMALIZE_DATES];
+        /** @var string $dateRange */
         $dateRange = $context[self::DATE_RANGE] ?? $this->defaultContext[self::DATE_RANGE];
 
+        /** @var list<array{
+         *              name: null|string,
+         *              image: null|string,
+         *              url: null|string,
+         *              tags: null|string[],
+         *              description: null|string,
+         *              dateCreated: null|int,
+         *              dateModified: null|int,
+         *              public: null|bool
+         *          }> $items
+         */
         $items = [];
+        /** @var list<string> $folderTags */
         $folderTags = [];
+        /** @var list<string|list<string>> $groupedFolderTags */
         $groupedFolderTags = [];
 
         $lines = explode("\n", $this->sanitizeString($data));
 
         foreach ($lines as $lineNumber => $line) {
             $item = [
-                'name'        => null,
-                'image'       => null,
-                'url'         => null,
-                'tags'        => null,
-                'description' => null,
-                'dateCreated' => null,
-                'public'      => null,
+                'name'         => null,
+                'image'        => null,
+                'url'          => null,
+                'tags'         => null,
+                'description'  => null,
+                'dateCreated'  => null,
+                'dateModified' => null,
+                'public'       => null,
             ];
 
             $this->logger->info('PARSING LINE #' . $lineNumber);
@@ -142,7 +173,9 @@ class NetscapeBookmarkDecoder
                 // - append the header's content to the folder tags
                 $tag = static::sanitizeTags($header[1]);
 
-                $groupedFolderTags[] = $tag;
+                if (!empty($tag)) {
+                    $groupedFolderTags[] = $tag;
+                }
                 $folderTags = static::flattenTagsList($groupedFolderTags);
                 $this->logger->debug('[#' . $lineNumber . '] Header found: ' . implode(' ', $tag));
 
@@ -211,10 +244,12 @@ class NetscapeBookmarkDecoder
                 // match bookmark tags
                 if (preg_match('/(tags?|labels?|folders?)="(.*?)"/i', $line, $labels)) {
                     $separator = false !== strpos($labels[2], ',') ? ',' : ' ';
-                    $tags = array_merge(
-                        $tags,
-                        static::splitTagString($labels[2], $separator)
-                    );
+                    if (!empty($labels[2])) {
+                        $tags = array_merge(
+                            $tags,
+                            static::splitTagString($labels[2], $separator)
+                        );
+                    }
                 }
                 $item['tags'] = $tags;
 
@@ -222,6 +257,12 @@ class NetscapeBookmarkDecoder
                 if (preg_match('/add_date="(.*?)"/i', $line, $addDate)) {
                     $time = $this->parseDate($addDate[1], $normalizeDates, $dateRange);
                     $item['dateCreated'] = $time ? $time : null;
+                }
+
+                // match bookmark date modified
+                if (preg_match('/last_modified="(.*?)"/i', $line, $dateModified)) {
+                    $time = $this->parseDate($dateModified[1], $normalizeDates, $dateRange);
+                    $item['dateModified'] = $time ? $time : null;
                 }
 
                 // phpcs:disable Generic.Files.LineLength
@@ -271,16 +312,25 @@ class NetscapeBookmarkDecoder
      */
     public function parseDate(string $date, bool $normalizeDates, string $dateRange): int
     {
-        if (strtotime('@' . $date)) {
-            // Unix timestamp
+        $epoch = 0;
+
+        // If numeric assume epoch
+        $epoch =  strtotime('@' . $date);
+        if ($epoch != false) {
             if ($normalizeDates) {
-                $date = $this->normalizeDate($date, $dateRange);
+                $epoch = $this->normalizeDate($date, $dateRange);
             }
 
-            return strtotime('@' . $date);
-        } elseif (strtotime($date)) {
-            // attempt to parse a known compound date/time format
-            return strtotime($date);
+            $epoch =  strtotime('@' . $epoch);
+            if ($epoch != false) {
+                return $epoch;
+            }
+        }
+
+        // Check for date string
+        $epoch = strtotime($date);
+        if ($epoch != false) {
+            return $epoch;
         }
 
         // current date & time
@@ -359,13 +409,16 @@ class NetscapeBookmarkDecoder
     public static function sanitizeString(string $bookmark): string
     {
         // remove comments
-        $bookmark = preg_replace('@<!--.*?-->@mis', '', $bookmark);
+        $temp = preg_replace('@<!--.*?-->@mis', '', $bookmark);
+        $bookmark = is_null($temp) ? $bookmark : $temp;
 
         // keep one XML element per line to prepare for linear parsing
-        $bookmark = preg_replace('@>(\s*?)<@mis', ">\n<", $bookmark);
+        $temp = preg_replace('@>(\s*?)<@mis', ">\n<", $bookmark);
+        $bookmark = is_null($temp) ? $bookmark : $temp;
 
         // remove unused metadata
-        $bookmark = preg_replace('@(<!DOCTYPE|<META|<TITLE|<H1|<P).*\n@i', '', $bookmark);
+        $temp = preg_replace('@(<!DOCTYPE|<META|<TITLE|<H1|<P).*\n@i', '', $bookmark);
+        $bookmark = is_null($temp) ? $bookmark : $temp;
 
         // trim whitespace
         $bookmark = trim($bookmark);
@@ -375,28 +428,32 @@ class NetscapeBookmarkDecoder
 
         // convert multiline descriptions to one-line descriptions
         // convert new line to <br>
-        $bookmark = preg_replace_callback(
+        $temp = preg_replace_callback(
             '@<DD>(.*?)(</?(:?DT|DD|DL))@mis',
             function ($match) {
                 return '<DD>' . str_replace("\n", '<br>', trim($match[1])) . PHP_EOL . $match[2];
             },
             $bookmark
         );
+        $bookmark = is_null($temp) ? $bookmark : $temp;
 
         // convert multiline descriptions inside <A> tags to one-line descriptions
         // convert new line to <br>
-        $bookmark = preg_replace_callback(
+        $temp = preg_replace_callback(
             '@<A(.*?)</A>@mis',
             function ($match) {
                 return '<A ' . str_replace("\n", '<br>', trim($match[1])) . '</A>';
             },
             $bookmark
         );
+        $bookmark = is_null($temp) ? $bookmark : $temp;
 
         // concatenate all data related to the same entry on the same line
         // e.g. <A HREF="...">My Link</A><DD>List<br>- item1<br>- item2
-        $bookmark = preg_replace('@\n<br>@mis', '<br>', $bookmark);
-        $bookmark = preg_replace('@\n<DD@i', '<DD', $bookmark);
+        $temp = preg_replace('@\n<br>@mis', '<br>', $bookmark);
+        $bookmark = is_null($temp) ? $bookmark : $temp;
+        $temp = preg_replace('@\n<DD@i', '<DD', $bookmark);
+        $bookmark = is_null($temp) ? $bookmark : $temp;
 
         return $bookmark;
     }
@@ -404,10 +461,10 @@ class NetscapeBookmarkDecoder
     /**
      * Split tag string using provided separator.
      *
-     * @param string $tagString Tag string
-     * @param string $separator tag separator
+     * @param non-empty-string $tagString Tag string
+     * @param non-empty-string $separator tag separator
      *
-     * @return array List of tags (trimmed and filtered)
+     * @return string[] List of tags (trimmed and filtered)
      */
     public static function splitTagString(string $tagString, string $separator): array
     {
@@ -429,10 +486,14 @@ class NetscapeBookmarkDecoder
      *
      * @param string $tagString Space-separated list of tags
      *
-     * @return array List of sanitized tags
+     * @return list<string> List of sanitized tags
      */
     public static function sanitizeTags(string $tagString): array
     {
+        if (empty($tagString)) {
+            return [];
+        }
+
         $separator = false !== strpos($tagString, ',') ? ',' : ' ';
         $tags = static::splitTagString($tagString, $separator);
 
@@ -446,10 +507,12 @@ class NetscapeBookmarkDecoder
             $value = strtolower($value);
 
             // trim leading punctuation
-            $value = preg_replace('/^[[:punct:]]/', '', $value);
+            $temp = preg_replace('/^[[:punct:]]/', '', $value);
+            $value = is_null($temp) ? $value : $temp;
 
             // trim all but alphanumeric characters, underscores and non-leading dashes
-            $value = preg_replace('/[^\p{L}\p{N}\-_' . ($keepWhiteSpaces ? ' ' : '') . ']++/u', '', $value);
+            $temp = preg_replace('/[^\p{L}\p{N}\-_' . ($keepWhiteSpaces ? ' ' : '') . ']++/u', '', $value);
+            $value = is_null($temp) ? $value : $temp;
 
             if ('' == $value) {
                 unset($tags[$key]);
@@ -462,14 +525,16 @@ class NetscapeBookmarkDecoder
     /**
      * Flatten a multi-dimensions array of tags into a one-dimension array.
      *
-     * @param array $groupedTags Array of arrays of tags
+     * @param list<string|list<string>> $groupedTags Array of arrays of tags
      *
-     * @return array Flatten tags list
+     * @return list<string> Flatten tags list
      */
     public static function flattenTagsList(array $groupedTags): array
     {
+        // @phpstan-ignore return.type
         return array_reduce(
             $groupedTags,
+            // @phpstan-ignore argument.type
             function (array $carry, array $item) {
                 return array_merge($carry, $item);
             },

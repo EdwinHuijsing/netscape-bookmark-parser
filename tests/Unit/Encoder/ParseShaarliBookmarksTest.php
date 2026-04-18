@@ -33,6 +33,7 @@ class ParseShaarliBookmarksTest extends TestCase
             ],
             'description'  => "&quot;Is there anything more fabulous than something created through the wonder and miracle of caramelization?&quot;\n\n- http://www.davidlebovitz.com/2005/08/long-live-the-k/\n- http://www.bonappetit.com/recipe/kouign-amann\n\n&quot;It is strictly forbidden to think about diet while you're making a Kouign Amann&quot;",
             'dateCreated'  => 1459371397,
+            'dateModified' => null,
             'public'   => true,
         ],
         [
@@ -48,6 +49,7 @@ class ParseShaarliBookmarksTest extends TestCase
             ],
             'description'  => null,
             'dateCreated'  => 1459371358,
+            'dateModified' => null,
             'public'   => true,
         ],
         [
@@ -63,6 +65,7 @@ class ParseShaarliBookmarksTest extends TestCase
             ],
             'description'  => null,
             'dateCreated'  => 1459371224,
+            'dateModified' => null,
             'public'   => false,
         ],
         [
@@ -78,6 +81,7 @@ class ParseShaarliBookmarksTest extends TestCase
             ],
             'description'  => 'Schematics: http://www.deviantart.com/users/outgoing?http://www.mediafire.com/?bx19xdd95ed4ap6',
             'dateCreated'  => 1459371140,
+            'dateModified' => null,
             'public'   => true,
         ],
         [
@@ -90,6 +94,7 @@ class ParseShaarliBookmarksTest extends TestCase
             ],
             'description'  => "Welcome to Shaarli! This is your first public bookmark. To edit or delete me, you must first login.\n\nTo learn how to use Shaarli, consult the link &quot;Help/documentation&quot; at the bottom of this page.\n\nYou use the community supported version of the original Shaarli project, by Sebastien Sauvage.",
             'dateCreated'  => 1459370973,
+            'dateModified' => null,
             'public'   => true,
         ],
         [
@@ -101,6 +106,7 @@ class ParseShaarliBookmarksTest extends TestCase
             ],
             'description'  => "Shhhh! I'm a private link only YOU can see. You can delete me too.",
             'dateCreated'  => 1459370913,
+            'dateModified' => null,
             'public'   => false,
         ],
     ];
@@ -117,6 +123,7 @@ class ParseShaarliBookmarksTest extends TestCase
             ],
             'description'  => "PHP stuff:\n\n    &lt;?php\n    phpinfo();\n    ?&gt;\n\nPython stuff:\n\n    import logging\n    import os\n\n    if __name__ == '__main__':\n        logging.info(&quot;Current directory: %s&quot;, os.getcwd())",
             'dateCreated'  => 1463262544,
+            'dateModified' => null,
             'public'   => true,
         ],
         [
@@ -128,6 +135,7 @@ class ParseShaarliBookmarksTest extends TestCase
             ],
             'description'  => "Standard:\n* item1\n* item2\n* item3\n\nNested:\n- item1\n    - item1.1\n    - item1.2\n- item2",
             'dateCreated'  => 1463262338,
+            'dateModified' => null,
             'public'   => true,
         ],
         [
@@ -139,6 +147,7 @@ class ParseShaarliBookmarksTest extends TestCase
             ],
             'description'  => "A First Level Header\n====================\n\nA Second Level Header\n---------------------\n\nNow is the time for all good men to come to\nthe aid of their country. This is just a\nregular paragraph.\n\nThe quick brown fox jumped over the lazy\ndog's back.\n\n### Header 3\n\n&gt; This is a blockquote.\n&gt; \n&gt; This is the second paragraph in the blockquote.\n&gt;\n&gt; ## This is an H2 in a blockquote",
             'dateCreated'  => 1463262269,
+            'dateModified' => null,
             'public'   => true,
         ],
     ];
@@ -154,6 +163,7 @@ class ParseShaarliBookmarksTest extends TestCase
             ],
             'description'  => 'simple on/off button',
             'dateCreated'  => 1470640652,
+            'dateModified' => null,
             'public'   => false,
         ],
         [
@@ -165,14 +175,15 @@ class ParseShaarliBookmarksTest extends TestCase
             ],
             'description'  => null,
             'dateCreated'  => 1469950052,
+            'dateModified' => null,
             'public'   => true,
         ],
     ];
 
     /**
-     * @var NetscapeBookmarkDecoder|null
+     * @var NetscapeBookmarkDecoder $decoder
      */
-    private $decoder;
+    private NetscapeBookmarkDecoder $decoder;
 
     /**
      * Parse bookmarks as exported by Shaarli - no plugin enabled.
@@ -180,7 +191,7 @@ class ParseShaarliBookmarksTest extends TestCase
     public function testParseNoPlugins(): void
     {
         $content = \file_get_contents(self::FIXTURE_DIRECTORY . 'input/shaarli.htm');
-        $result = $this->decoder->decode($content);
+        $result = $content === false ? $content : $this->decoder->decode($content);
 
         $this->assertSame(self::EXPECTED_1, $result);
     }
@@ -191,7 +202,7 @@ class ParseShaarliBookmarksTest extends TestCase
     public function testParseMarkdown(): void
     {
         $content = \file_get_contents(self::FIXTURE_DIRECTORY . 'input/shaarli_markdown.htm');
-        $result = $this->decoder->decode($content);
+        $result = $content === false ? $content : $this->decoder->decode($content);
 
         $this->assertSame(self::EXPECTED_2, $result);
     }
@@ -202,7 +213,7 @@ class ParseShaarliBookmarksTest extends TestCase
     public function testParseLegacy(): void
     {
         $content = \file_get_contents(self::FIXTURE_DIRECTORY . 'input/shaarli_legacy.htm');
-        $result = $this->decoder->decode($content);
+        $result = $content === false ? $content : $this->decoder->decode($content);
 
         $this->assertSame(self::EXPECTED_3, $result);
     }
@@ -218,6 +229,6 @@ class ParseShaarliBookmarksTest extends TestCase
 
     protected function tearDown(): void
     {
-        $this->decoder = null;
+        unset($this->decoder);
     }
 }

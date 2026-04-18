@@ -18,13 +18,16 @@ namespace Shaarli\NetscapeBookmarkParser\DataConverter;
  */
 abstract class AbstractConverter implements DataConverterInterface
 {
-    public const FORMAT = null;
+    /** @var string FORMAT */
+    public const FORMAT = '';
 
+    /** @var array<string, string> MAP */
     public const MAP = [];
 
     /**
      * {@inheritdoc}
      */
+    #[\Override]
     public function supportsConversion(string $format): bool
     {
         return $this::FORMAT === $format;
@@ -33,6 +36,7 @@ abstract class AbstractConverter implements DataConverterInterface
     /**
      * {@inheritdoc}
      */
+    #[\Override]
     public function convert(array $source): array
     {
         if ([] === $source) {
@@ -53,6 +57,7 @@ abstract class AbstractConverter implements DataConverterInterface
     /**
      * {@inheritdoc}
      */
+    #[\Override]
     public function reverseConvert(array $source): array
     {
         if ([] === $source) {

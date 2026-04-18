@@ -35,9 +35,34 @@ class BookmarksDataFormatter
     /**
      * Reorder bookmarks array by tag name and set default tag when missing.
      *
-     * @param array $data
+     * @param list<array{
+     *              name: string|null,
+     *              url: string|null,
+     *              image?: string|null,
+     *              tags?: string[]|null,
+     *              description?: string|null,
+     *              dateCreated?: int|null,
+     *              dateModified?: int|null,
+     *              public?: bool|null
+     *        }> $data
      *
-     * @return array
+     * @return list<array{
+     *              name: string,
+     *              dateCreated: int|null,
+     *              dateModified: int|null,
+     *              bookmarks: non-empty-list<
+     *                  non-empty-array{
+     *                      name: string|null,
+     *                      url: string|null,
+     *                      image?: string|null,
+     *                      tags?: string[]|null,
+     *                      description?: string|null,
+     *                      dateCreated?: int|null,
+     *                      dateModified?: int|null,
+     *                      public?: bool|null
+     *                  }
+     *              >
+     *         }>
      */
     public function format(array $data): array
     {
@@ -58,8 +83,10 @@ class BookmarksDataFormatter
         $data = [];
         foreach ($tags as $tagName => $bookmarks) {
             $data[] = [
-                'name'      => $tagName,
-                'bookmarks' => $bookmarks,
+                'name'         => $tagName,
+                'dateCreated'  => null,
+                'dateModified' => null,
+                'bookmarks'    => $bookmarks,
             ];
         }
 

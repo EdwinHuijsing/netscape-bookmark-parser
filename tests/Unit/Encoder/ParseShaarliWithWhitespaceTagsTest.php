@@ -12,17 +12,17 @@ class ParseShaarliWithWhitespaceTagsTest extends TestCase
     public const FIXTURE_DIRECTORY = __DIR__ . '/../../Fixtures/Encoder/';
 
     /**
-     * @var NetscapeBookmarkDecoder|null
+     * @var NetscapeBookmarkDecoder $decoder
      */
-    private $decoder;
+    private NetscapeBookmarkDecoder $decoder;
 
     /**
      * Parse flat Shaarli bookmarks (no directories).
      */
-    public function testParseFlat()
+    public function testParseFlat(): void
     {
         $content = file_get_contents(self::FIXTURE_DIRECTORY . 'input/shaarli_with_whitespace_tags.htm');
-        $result = $this->decoder->decode($content);
+        $result = $content === false ? $content : $this->decoder->decode($content);
 
         $expected = [
             [
@@ -36,12 +36,13 @@ class ParseShaarliWithWhitespaceTagsTest extends TestCase
                 ],
                 'description'  => null,
                 'dateCreated'  => 1591456706,
+                'dateModified' => null,
                 'public'   => false,
             ],
         ];
-        $expected[0]['description'] = trim(
-            file_get_contents(self::FIXTURE_DIRECTORY . 'output/shaarli_with_whitespace_tags.txt')
-        );
+        $content = file_get_contents(self::FIXTURE_DIRECTORY . 'output/shaarli_with_whitespace_tags.txt');
+        $content = $content === false ? '' : trim($content);
+        $expected[0]['description'] = $content;
 
         $this->assertSame($expected, $result);
     }
@@ -61,6 +62,6 @@ class ParseShaarliWithWhitespaceTagsTest extends TestCase
 
     protected function tearDown(): void
     {
-        $this->decoder = null;
+        unset($this->decoder);
     }
 }

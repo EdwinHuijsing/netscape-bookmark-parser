@@ -25,6 +25,7 @@ class ParseInternetExplorerBookmarksTest extends TestCase
             'tags'  => [],
             'description'  => null,
             'dateCreated'  => 1466267453,
+            'dateModified' => 1466267453,
             'public'   => null,
         ],
         [
@@ -34,6 +35,7 @@ class ParseInternetExplorerBookmarksTest extends TestCase
             'tags'  => [],
             'description'  => null,
             'dateCreated'  => 1466271589,
+            'dateModified' => 1466271589,
             'public'   => null,
         ],
         [
@@ -43,6 +45,7 @@ class ParseInternetExplorerBookmarksTest extends TestCase
             'tags'  => [],
             'description'  => null,
             'dateCreated'  => 1466270244,
+            'dateModified' => 1466270244,
             'public'   => null,
         ],
         [
@@ -52,6 +55,7 @@ class ParseInternetExplorerBookmarksTest extends TestCase
             'tags'  => [],
             'description'  => null,
             'dateCreated'  => 1466269537,
+            'dateModified' => 1466269537,
             'public'   => null,
         ],
         [
@@ -61,6 +65,7 @@ class ParseInternetExplorerBookmarksTest extends TestCase
             'tags'  => [],
             'description'  => null,
             'dateCreated'  => 1466267067,
+            'dateModified' => 1466267067,
             'public'   => null,
         ],
         [
@@ -70,6 +75,7 @@ class ParseInternetExplorerBookmarksTest extends TestCase
             'tags'  => [],
             'description'  => null,
             'dateCreated'  => 1466267083,
+            'dateModified' => 1466267083,
             'public'   => null,
         ],
         [
@@ -79,6 +85,7 @@ class ParseInternetExplorerBookmarksTest extends TestCase
             'tags'  => [],
             'description'  => null,
             'dateCreated'  => 1466266989,
+            'dateModified' => 1466266989,
             'public'   => null,
         ],
         [
@@ -88,6 +95,7 @@ class ParseInternetExplorerBookmarksTest extends TestCase
             'tags'  => [],
             'description'  => null,
             'dateCreated'  => 1466267009,
+            'dateModified' => 1466267009,
             'public'   => null,
         ],
         [
@@ -97,6 +105,7 @@ class ParseInternetExplorerBookmarksTest extends TestCase
             'tags'  => [],
             'description'  => null,
             'dateCreated'  => 1466266984,
+            'dateModified' => 1466266984,
             'public'   => null,
         ],
         [
@@ -106,6 +115,7 @@ class ParseInternetExplorerBookmarksTest extends TestCase
             'tags'  => [],
             'description'  => null,
             'dateCreated'  => 1466271584,
+            'dateModified' => 1466271584,
             'public'   => null,
         ],
         [
@@ -115,6 +125,7 @@ class ParseInternetExplorerBookmarksTest extends TestCase
             'tags'  => [],
             'description'  => null,
             'dateCreated'  => 1466267047,
+            'dateModified' => 1466267047,
             'public'   => null,
         ],
         [
@@ -124,6 +135,7 @@ class ParseInternetExplorerBookmarksTest extends TestCase
             'tags'  => [],
             'description'  => null,
             'dateCreated'  => 1466271425,
+            'dateModified' => 1466271425,
             'public'   => null,
         ],
         [
@@ -133,6 +145,7 @@ class ParseInternetExplorerBookmarksTest extends TestCase
             'tags'  => [],
             'description'  => null,
             'dateCreated'  => 1466269580,
+            'dateModified' => 1466269580,
             'public'   => null,
         ],
         [
@@ -142,6 +155,7 @@ class ParseInternetExplorerBookmarksTest extends TestCase
             'tags'  => [],
             'description'  => null,
             'dateCreated'  => 1466271385,
+            'dateModified' => 1466271386,
             'public'   => null,
         ],
         [
@@ -151,6 +165,7 @@ class ParseInternetExplorerBookmarksTest extends TestCase
             'tags'  => [],
             'description'  => null,
             'dateCreated'  => 1466269615,
+            'dateModified' => 1466269615,
             'public'   => null,
         ],
         [
@@ -160,6 +175,7 @@ class ParseInternetExplorerBookmarksTest extends TestCase
             'tags'  => [],
             'description'  => null,
             'dateCreated'  => 1466269520,
+            'dateModified' => 1466269520,
             'public'   => null,
         ],
         [
@@ -169,6 +185,7 @@ class ParseInternetExplorerBookmarksTest extends TestCase
             'tags'  => [],
             'description'  => null,
             'dateCreated'  => 1466267119,
+            'dateModified' => 1466267119,
             'public'   => null,
         ],
         [
@@ -178,6 +195,7 @@ class ParseInternetExplorerBookmarksTest extends TestCase
             'tags'  => [],
             'description'  => null,
             'dateCreated'  => 1466271475,
+            'dateModified' => 1466271475,
             'public'   => null,
         ],
     ];
@@ -190,6 +208,7 @@ class ParseInternetExplorerBookmarksTest extends TestCase
             'tags'  => [],
             'description'  => null,
             'dateCreated'  => 1466271425,
+            'dateModified' => 1466271425,
             'public'   => null,
         ],
         [
@@ -199,6 +218,7 @@ class ParseInternetExplorerBookmarksTest extends TestCase
             'tags'  => [],
             'description'  => null,
             'dateCreated'  => 1466267119,
+            'dateModified' => 1466267119,
             'public'   => null,
         ],
         [
@@ -208,6 +228,7 @@ class ParseInternetExplorerBookmarksTest extends TestCase
             'tags'  => [],
             'description'  => null,
             'dateCreated'  => 1466269615,
+            'dateModified' => 1466269615,
             'public'   => null,
         ],
         [
@@ -217,6 +238,7 @@ class ParseInternetExplorerBookmarksTest extends TestCase
             'tags'  => [],
             'description'  => null,
             'dateCreated'  => 1466267009,
+            'dateModified' => 1466267009,
             'public'   => null,
         ],
         [
@@ -226,6 +248,7 @@ class ParseInternetExplorerBookmarksTest extends TestCase
             'tags'  => [],
             'description'  => null,
             'dateCreated'  => 1466271475,
+            'dateModified' => 1466271475,
             'public'   => null,
         ],
         [
@@ -235,6 +258,7 @@ class ParseInternetExplorerBookmarksTest extends TestCase
             'tags'  => [],
             'description'  => null,
             'dateCreated'  => 1466267453,
+            'dateModified' => 1466267453,
             'public'   => null,
         ],
         [
@@ -244,6 +268,7 @@ class ParseInternetExplorerBookmarksTest extends TestCase
             'tags'  => [],
             'description'  => null,
             'dateCreated'  => 1466269537,
+            'dateModified' => 1466269537,
             'public'   => null,
         ],
         [
@@ -253,6 +278,7 @@ class ParseInternetExplorerBookmarksTest extends TestCase
             'tags'  => [],
             'description'  => null,
             'dateCreated'  => 1466271584,
+            'dateModified' => 1466271584,
             'public'   => null,
         ],
         [
@@ -262,6 +288,7 @@ class ParseInternetExplorerBookmarksTest extends TestCase
             'tags'  => [],
             'description'  => null,
             'dateCreated'  => 1466271589,
+            'dateModified' => 1466271589,
             'public'   => null,
         ],
         [
@@ -271,6 +298,7 @@ class ParseInternetExplorerBookmarksTest extends TestCase
             'tags'  => [],
             'description'  => null,
             'dateCreated'  => 1466270244,
+            'dateModified' => 1466270244,
             'public'   => null,
         ],
         [
@@ -280,6 +308,7 @@ class ParseInternetExplorerBookmarksTest extends TestCase
             'tags'  => [],
             'description'  => null,
             'dateCreated'  => 1466267083,
+            'dateModified' => 1466267083,
             'public'   => null,
         ],
         [
@@ -289,6 +318,7 @@ class ParseInternetExplorerBookmarksTest extends TestCase
             'tags'  => [],
             'description'  => null,
             'dateCreated'  => 1466266989,
+            'dateModified' => 1466266989,
             'public'   => null,
         ],
         [
@@ -298,6 +328,7 @@ class ParseInternetExplorerBookmarksTest extends TestCase
             'tags'  => [],
             'description'  => null,
             'dateCreated'  => 1466266984,
+            'dateModified' => 1466266984,
             'public'   => null,
         ],
         [
@@ -307,6 +338,7 @@ class ParseInternetExplorerBookmarksTest extends TestCase
             'tags'  => [],
             'description'  => null,
             'dateCreated'  => 1466267047,
+            'dateModified' => 1466267047,
             'public'   => null,
         ],
         [
@@ -316,6 +348,7 @@ class ParseInternetExplorerBookmarksTest extends TestCase
             'tags'  => [],
             'description'  => null,
             'dateCreated'  => 1363037966,
+            'dateModified' => 1387129534,
             'public'   => null,
         ],
         [
@@ -325,6 +358,7 @@ class ParseInternetExplorerBookmarksTest extends TestCase
             'tags'  => [],
             'description'  => null,
             'dateCreated'  => 1363037966,
+            'dateModified' => 1387129534,
             'public'   => null,
         ],
         [
@@ -334,6 +368,7 @@ class ParseInternetExplorerBookmarksTest extends TestCase
             'tags'  => [],
             'description'  => null,
             'dateCreated'  => 1363037966,
+            'dateModified' => 1387129534,
             'public'   => null,
         ],
         [
@@ -343,6 +378,7 @@ class ParseInternetExplorerBookmarksTest extends TestCase
             'tags'  => [],
             'description'  => null,
             'dateCreated'  => 1363037966,
+            'dateModified' => 1387129534,
             'public'   => null,
         ],
         [
@@ -352,6 +388,7 @@ class ParseInternetExplorerBookmarksTest extends TestCase
             'tags'  => [],
             'description'  => null,
             'dateCreated'  => 1363037966,
+            'dateModified' => 1387129534,
             'public'   => null,
         ],
         [
@@ -361,6 +398,7 @@ class ParseInternetExplorerBookmarksTest extends TestCase
             'tags'  => [],
             'description'  => null,
             'dateCreated'  => 1466267067,
+            'dateModified' => 1466267067,
             'public'   => null,
         ],
         [
@@ -370,6 +408,7 @@ class ParseInternetExplorerBookmarksTest extends TestCase
             'tags'  => [],
             'description'  => null,
             'dateCreated'  => 1466269520,
+            'dateModified' => 1466269520,
             'public'   => null,
         ],
         [
@@ -379,6 +418,7 @@ class ParseInternetExplorerBookmarksTest extends TestCase
             'tags'  => [],
             'description'  => null,
             'dateCreated'  => 1363037966,
+            'dateModified' => 1387129534,
             'public'   => null,
         ],
         [
@@ -388,6 +428,7 @@ class ParseInternetExplorerBookmarksTest extends TestCase
             'tags'  => [],
             'description'  => null,
             'dateCreated'  => 1363037966,
+            'dateModified' => 1387129534,
             'public'   => null,
         ],
         [
@@ -397,6 +438,7 @@ class ParseInternetExplorerBookmarksTest extends TestCase
             'tags'  => [],
             'description'  => null,
             'dateCreated'  => 1363037966,
+            'dateModified' => 1387129534,
             'public'   => null,
         ],
         [
@@ -406,6 +448,7 @@ class ParseInternetExplorerBookmarksTest extends TestCase
             'tags'  => [],
             'description'  => null,
             'dateCreated'  => 1363037966,
+            'dateModified' => 1387129534,
             'public'   => null,
         ],
         [
@@ -415,6 +458,7 @@ class ParseInternetExplorerBookmarksTest extends TestCase
             'tags'  => [],
             'description'  => null,
             'dateCreated'  => 1466269580,
+            'dateModified' => 1466269580,
             'public'   => null,
         ],
         [
@@ -424,15 +468,16 @@ class ParseInternetExplorerBookmarksTest extends TestCase
             'tags'  => [],
             'description'  => null,
             'dateCreated'  => 1466271385,
+            'dateModified' => 1466271386,
             'public'   => null,
         ],
     ];
     // phpcs:enable
 
     /**
-     * @var NetscapeBookmarkDecoder|null
+     * @var NetscapeBookmarkDecoder $decoder
      */
-    private $decoder;
+    private NetscapeBookmarkDecoder $decoder;
 
     /**
      * Parse flat IE bookmarks (no directories).
@@ -440,7 +485,7 @@ class ParseInternetExplorerBookmarksTest extends TestCase
     public function testParseFlat(): void
     {
         $content = \file_get_contents(self::FIXTURE_DIRECTORY . 'input/internet_explorer_11_flat.htm');
-        $result = $this->decoder->decode($content);
+        $result = $content === false ? $content : $this->decoder->decode($content);
 
         $this->assertSame(self::EXPECTED_1, $result);
     }
@@ -451,7 +496,7 @@ class ParseInternetExplorerBookmarksTest extends TestCase
     public function testParseNested(): void
     {
         $content = \file_get_contents(self::FIXTURE_DIRECTORY . 'input/internet_explorer_11_nested.htm');
-        $result = $this->decoder->decode($content);
+        $result = $content === false ? $content : $this->decoder->decode($content);
 
         $this->assertSame(self::EXPECTED_2, $result);
     }
@@ -471,6 +516,6 @@ class ParseInternetExplorerBookmarksTest extends TestCase
 
     protected function tearDown(): void
     {
-        $this->decoder = null;
+        unset($this->decoder);
     }
 }

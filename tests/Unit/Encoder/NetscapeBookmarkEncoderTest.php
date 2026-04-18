@@ -17,39 +17,9 @@ class NetscapeBookmarkEncoderTest extends TestCase
     // phpcs:enable
 
     /**
-     * @var NetscapeBookmarkEncoder|null
+     * @var NetscapeBookmarkEncoder $encoder
      */
-    private $encoder;
-
-    // --------------------------------------------------
-    // Exceptions
-    // --------------------------------------------------
-
-    public function testEncodeStringShouldRaiseException(): void
-    {
-        $this->expectException(\InvalidArgumentException::class);
-        $this->expectExceptionMessage(
-            sprintf(
-                'Argument 1 passed to %s::encode must be of type array, string given',
-                NetscapeBookmarkEncoder::class
-            )
-        );
-
-        $this->encoder->encode('foobar');
-    }
-
-    public function testEncodeIntegerShouldRaiseException(): void
-    {
-        $this->expectException(\InvalidArgumentException::class);
-        $this->expectExceptionMessage(
-            sprintf(
-                'Argument 1 passed to %s::encode must be of type array, integer given',
-                NetscapeBookmarkEncoder::class
-            )
-        );
-
-        $this->encoder->encode(666);
-    }
+    private NetscapeBookmarkEncoder $encoder;
 
     // --------------------------------------------------
     // Business Logic
@@ -68,8 +38,8 @@ class NetscapeBookmarkEncoderTest extends TestCase
         $data = [
             [
                 'name'         => 'TangoMan',
-                'dateCreated'  => '1612572000',
-                'dateModified' => '1612572000',
+                'dateCreated'  => 1612572000,
+                'dateModified' => 1612572000,
                 'bookmarks'    => [
                     [
                         'name'        => 'TangoMan.io',
@@ -82,8 +52,8 @@ class NetscapeBookmarkEncoderTest extends TestCase
                         'name'         => 'TangoMan75',
                         'url'          => 'https://github.com/TangoMan75',
                         'public'       => false,
-                        'dateCreated'  => '1612572000',
-                        'dateModified' => '1612572000',
+                        'dateCreated'  => 1612572000,
+                        'dateModified' => 1612572000,
                     ],
                 ],
             ],
@@ -106,6 +76,6 @@ class NetscapeBookmarkEncoderTest extends TestCase
 
     protected function tearDown(): void
     {
-        $this->encoder = null;
+        unset($this->encoder);
     }
 }

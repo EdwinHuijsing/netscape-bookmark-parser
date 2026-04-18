@@ -27,6 +27,7 @@ class ParseSafariBookmarksTest extends TestCase
             ],
             'description'  => null,
             'dateCreated'  => null,
+            'dateModified' => null,
             'public'   => null,
         ],
         [
@@ -39,6 +40,7 @@ class ParseSafariBookmarksTest extends TestCase
             ],
             'description'  => null,
             'dateCreated'  => null,
+            'dateModified' => null,
             'public'   => null,
         ],
         [
@@ -52,15 +54,16 @@ class ParseSafariBookmarksTest extends TestCase
             ],
             'description'  => null,
             'dateCreated'  => null,
+            'dateModified' => null,
             'public'   => null,
         ],
     ];
     // phpcs:enable
 
     /**
-     * @var NetscapeBookmarkDecoder|null
+     * @var NetscapeBookmarkDecoder $decoder
      */
-    private $decoder;
+    private NetscapeBookmarkDecoder $decoder;
 
     /**
      * Parse bookmarks as exported by Safari - Strip punctuation from folder names.
@@ -68,7 +71,7 @@ class ParseSafariBookmarksTest extends TestCase
     public function testParseFoldedStripPunctuation(): void
     {
         $content = file_get_contents(self::FIXTURE_DIRECTORY . 'input/safari_folded.htm');
-        $result = $this->decoder->decode($content);
+        $result = $content === false ? $content : $this->decoder->decode($content);
 
         $this->assertSame(self::EXPECTED, $result);
     }
@@ -84,6 +87,6 @@ class ParseSafariBookmarksTest extends TestCase
 
     protected function tearDown(): void
     {
-        $this->decoder = null;
+        unset($this->decoder);
     }
 }

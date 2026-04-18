@@ -29,6 +29,7 @@ class ParseDeliciousBookmarksTest extends TestCase
             ],
             'description'  => 'Export your bookmarks to an HTML file, which can be used as a backup or for importing into another web browser',
             'dateCreated'  => 1098309600,
+            'dateModified' => null,
             'public'   => true,
         ],
         [
@@ -43,6 +44,7 @@ class ParseDeliciousBookmarksTest extends TestCase
             ],
             'description'  => 'Windows Internet Explorer Favorites file format',
             'dateCreated'  => 1268866800,
+            'dateModified' => null,
             'public'   => true,
         ],
         [
@@ -56,6 +58,7 @@ class ParseDeliciousBookmarksTest extends TestCase
             ],
             'description'  => null,
             'dateCreated'  => 1265670000,
+            'dateModified' => null,
             'public'   => false,
         ],
         [
@@ -71,6 +74,7 @@ class ParseDeliciousBookmarksTest extends TestCase
             ],
             'description'  => '"Hello!"',
             'dateCreated'  => 1428876000,
+            'dateModified' => null,
             'public'   => true,
         ],
         [
@@ -84,6 +88,7 @@ class ParseDeliciousBookmarksTest extends TestCase
             ],
             'description'  => 'Compatibility tables for default local fonts.',
             'dateCreated'  => 1412085559,
+            'dateModified' => null,
             'public'   => true,
         ],
     ];
@@ -99,6 +104,7 @@ class ParseDeliciousBookmarksTest extends TestCase
             ],
             'description'  => "Text\n<li>#CLE ---> #VALEUR</li>\n</BOUCLE_exploiter>\n</code>",
             'dateCreated'  => 1380651656,
+            'dateModified' => null,
             'public'   => true,
         ],
         [
@@ -112,6 +118,7 @@ class ParseDeliciousBookmarksTest extends TestCase
             ],
             'description'  => "La juxtaposition des mots propriétés et intellectuel (du monde des idées) est une aberration dans un contexte de l'échange et de la culture.",
             'dateCreated'  => 1380651611,
+            'dateModified' => null,
             'public'   => true,
         ],
     ];
@@ -119,9 +126,9 @@ class ParseDeliciousBookmarksTest extends TestCase
 
 
     /**
-     * @var NetscapeBookmarkDecoder|null
+     * @var NetscapeBookmarkDecoder $decoder
      */
-    private $decoder;
+    private NetscapeBookmarkDecoder $decoder;
 
     /**
      * Parse bookmarks as exported by Delicious.
@@ -129,7 +136,7 @@ class ParseDeliciousBookmarksTest extends TestCase
     public function testParse(): void
     {
         $content = \file_get_contents(self::FIXTURE_DIRECTORY . 'input/delicious.htm');
-        $result = $this->decoder->decode($content);
+        $result = $content === false ? $content : $this->decoder->decode($content);
 
         $this->assertEquals(self::EXPECTED_1, $result);
     }
@@ -140,7 +147,7 @@ class ParseDeliciousBookmarksTest extends TestCase
     public function testParseStrictSanitizing(): void
     {
         $content = \file_get_contents(self::FIXTURE_DIRECTORY . 'input/delicious_sanitize.htm');
-        $result = $this->decoder->decode($content);
+        $result = $content === false ? $content : $this->decoder->decode($content);
 
         $this->assertEquals(self::EXPECTED_2, $result);
     }
@@ -156,6 +163,6 @@ class ParseDeliciousBookmarksTest extends TestCase
 
     protected function tearDown(): void
     {
-        $this->decoder = null;
+        unset($this->decoder);
     }
 }

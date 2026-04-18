@@ -20,8 +20,10 @@ namespace Shaarli\NetscapeBookmarkParser\DataConverter;
  */
 class BookmarkConverter extends AbstractConverter
 {
+    /** @var string FORMAT */
     public const FORMAT = 'bookmark';
 
+    /** @var array<string, string> MAP */
     public const MAP = [
         'url'         => 'uri',
         'image'       => 'icon',
