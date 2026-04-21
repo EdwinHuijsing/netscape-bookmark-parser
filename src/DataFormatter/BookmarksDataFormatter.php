@@ -72,12 +72,11 @@ class BookmarksDataFormatter
 
         $tags = [];
         foreach ($data as $bookmark) {
-            if (! isset($bookmark['tags'])) {
+            if (empty($bookmark['tags'])) {
                 $bookmark['tags'] = ['undefined'];
             }
-            foreach ($bookmark['tags'] as $tagName) {
-                $tags[$tagName][] = $bookmark;
-            }
+
+            $tags[$bookmark['tags'][0]][] = $bookmark;
         }
 
         $data = [];

@@ -24,21 +24,20 @@ class BookmarksDataFormatterTest extends TestCase
     private const FIXTURE_1 = [
         [
             'name' => 'missing tag',
-            'url'  => null
+        ],
+        [
+            'name' => 'missing tag 2',
         ],
         [
             'name' => 'tango',
-            'url'  => null,
             'tags' => ['foo'],
         ],
         [
             'name' => 'tangoman',
-            'url'  => null,
             'tags' => ['bar'],
         ],
         [
             'name' => 'foobar',
-            'url'  => null,
             'tags' => [
                 'foo',
                 'bar',
@@ -54,10 +53,15 @@ class BookmarksDataFormatterTest extends TestCase
             'bookmarks' => [
                 [
                     'name' => 'missing tag',
-                    'url'  => null,
                     'tags' => [
                         'undefined',
                     ],
+                ],
+                [
+                   'name' => 'missing tag 2',
+                   'tags' => [
+                       'undefined',
+                   ],
                 ],
             ],
         ],
@@ -68,14 +72,12 @@ class BookmarksDataFormatterTest extends TestCase
             'bookmarks' => [
                 [
                     'name' => 'tango',
-                    'url'  => null,
                     'tags' => [
                         'foo',
                     ],
                 ],
                 [
                     'name' => 'foobar',
-                    'url'  => null,
                     'tags' => [
                         'foo',
                         'bar',
@@ -90,16 +92,7 @@ class BookmarksDataFormatterTest extends TestCase
             'bookmarks' => [
                 [
                     'name' => 'tangoman',
-                    'url'  => null,
                     'tags' => [
-                        'bar',
-                    ],
-                ],
-                [
-                    'name' => 'foobar',
-                    'url'  => null,
-                    'tags' => [
-                        'foo',
                         'bar',
                     ],
                 ],
